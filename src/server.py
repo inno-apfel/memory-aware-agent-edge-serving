@@ -76,6 +76,9 @@ class LlamaServer:
         for key, flag in [('flash_attn', '-fa'), ('threads', '-t'), ('threads_batch', '-tb'), ('cache_ram', '--cache-ram')]:
             if key in server:
                 cmd += [flag, str(server[key])]
+        if server.get('slot_save_path'):
+            # llama.cpp requires this for POST /slots/<id>?action=erase (probe: 501 without it).
+            cmd += ['--slot-save-path', str(server['slot_save_path'])]
         for key, flag in [('cache_idle_slots', 'cache-idle-slots'), ('context_shift', 'context-shift'), ('kv_unified', 'kv-unified')]:
             if key in server:
                 if not isinstance(server[key], bool):

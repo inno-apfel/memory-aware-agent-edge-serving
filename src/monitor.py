@@ -62,9 +62,18 @@ def monitor_process(
                 raise psutil.NoSuchProcess(pid)
             processes = [process] + process.children(recursive=True)
 
-            rss = sum(child.memory_info().rss for child in processes)
-            uss = sum(child.memory_full_info().uss for child in processes)
-            vms = sum(child.memory_info().vms for child in processes)
+            rss = uss = vms = 0
+            for child in processes:
+                try:
+                    info = child.memory_info()
+                    rss += info.rss
+                    vms += info.vms
+                except (psutil.AccessDenied, psutil.NoSuchProcess):
+                    continue
+                try:  # USS needs extra privileges on Windows; RSS is the primary metric.
+                    uss += child.memory_full_info().uss
+                except (psutil.AccessDenied, psutil.NoSuchProcess):
+                    pass
             cpu = process.cpu_percent()
             
         except psutil.NoSuchProcess:

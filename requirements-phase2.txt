@@ -1,0 +1,9 @@
+# Phase 2 analysis / simulation / real-run tooling (no version pins in the original environment).
+# Verified in a clean sandbox with: Python 3.12, numpy 2.5, pandas 3.0, matplotlib 3.11, pyyaml 6.0, requests 2.34.
+# The real-server runs used Anaconda Python 3.10.9 on native Windows (llama build 12019).
+numpy
+pandas
+matplotlib
+pyyaml
+requests
+psutil

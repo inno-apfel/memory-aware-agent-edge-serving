@@ -181,7 +181,7 @@ def create_summary(out, k, rows, wall, samples, errors, mode):
 
 def wait_for_server(process, server_config):
     """Wait until the configured local server reports that its model is ready."""
-    health_url = f"http://{server_config["host"]}:{server_config['port']}/health"
+    health_url = "http://{}:{}/health".format(server_config["host"], server_config["port"])
     deadline = time.monotonic() + SERVER_START_TIMEOUT_S
     while time.monotonic() < deadline:
         if process.poll() is not None:
